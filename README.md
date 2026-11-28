@@ -11,6 +11,14 @@ with [gui-toolkit](https://github.com/adelmonte/gui-toolkit), with color emoji r
 
 ## Installation
 
+On Arch:
+
+```bash
+cd packaging && makepkg -si
+```
+
+From source:
+
 ```bash
 sudo pacman -S rust libxkbcommon fontconfig noto-fonts-emoji curl wtype wl-clipboard
 cargo build --release

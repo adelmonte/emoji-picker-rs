@@ -1,0 +1,41 @@
+# Maintainer: adelmonte
+pkgname=emoji-picker-rs
+pkgver=0.3.0
+pkgrel=1
+pkgdesc='A fast emoji picker for Wayland'
+arch=('x86_64')
+url='https://github.com/adelmonte/emoji-picker-rs'
+license=('GPL-3.0-or-later')
+depends=('libxkbcommon' 'fontconfig' 'glibc' 'gcc-libs' 'curl')
+optdepends=('noto-fonts-emoji: color emoji'
+            'wtype: type the picked emoji'
+            'wl-clipboard: copy the picked emoji')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+options=('!lto')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen --release
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/${CARGO_BUILD_TARGET:-.}/release/emoji "$pkgdir/usr/bin/emoji"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

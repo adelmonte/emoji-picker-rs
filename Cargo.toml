@@ -3,6 +3,7 @@ name = "emoji"
 version = "0.3.0"
 edition = "2021"
 description = "A fast emoji picker for Wayland"
+license = "GPL-3.0-or-later"
 
 [dependencies]
 gui-toolkit = { git = "https://github.com/adelmonte/gui-toolkit", tag = "v0.1.0" }
