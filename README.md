@@ -4,9 +4,8 @@ A fast emoji picker for Wayland, written in Rust. A rewrite of
 [emoji.py](https://github.com/adelmonte/emoji.py).
 
 No GTK, Qt or GPU stack: the window is a plain `xdg_toplevel` drawn in software
-into a shared-memory buffer, with color emoji rendered by
-[cosmic-text](https://github.com/pop-os/cosmic-text). It shows its first frame in
-about 50 ms.
+with [gui-toolkit](https://github.com/adelmonte/gui-toolkit), with color emoji rendered by
+[cosmic-text](https://github.com/pop-os/cosmic-text).
 
 ![screenshot](demo.png)
 
@@ -77,13 +76,12 @@ When an emoji is picked the window is destroyed, and after focus has returned to
 the previous window the emoji is typed with `wtype` and copied to the clipboard
 with `wl-copy`.
 
-The UI talks to the compositor directly through
-[smithay-client-toolkit](https://github.com/Smithay/client-toolkit):
+The UI is built on gui-toolkit, which talks to the compositor directly:
 
 - **Rendering:** each frame is drawn on the CPU into a `wl_shm` buffer. Emoji
-  are shaped and rasterized once per scale with cosmic-text/swash (so ZWJ
-  sequences, skin tones and flags work) and cached as bitmaps; only visible
-  rows are drawn. Redraws are paced by frame callbacks.
+  are shaped and rasterized with cosmic-text/swash (so ZWJ sequences, skin
+  tones and flags work) and cached as bitmaps; only visible rows are drawn.
+  Redraws are paced by frame callbacks.
 - **HiDPI:** uses `wp_fractional_scale_v1` + `wp_viewporter` when available for
   crisp output at fractional scales, and integer buffer scale otherwise.
 - **Input:** keyboard via xkbcommon with key repeat; the cursor is set through
@@ -91,8 +89,8 @@ The UI talks to the compositor directly through
 - **Focus:** honors `XDG_ACTIVATION_TOKEN` so launchers can hand focus to the
   window.
 
-The colors are a fixed dark theme, defined as constants at the top of
-`src/main.rs`.
+Colors and font follow your GTK theme and can be overridden in
+`~/.config/gui-toolkit/theme.toml`.
 
 ### Benchmarking
 
@@ -102,7 +100,6 @@ frame has been presented:
 ```text
 $ EMOJI_BENCH=1 ./target/release/emoji
 [bench] window created @ 0 ms
-[bench] fonts loaded (emoji font: Some("Noto Color Emoji")) @ 7 ms
 [bench] emojis loaded (1870) @ 8 ms
 [bench] first frame committed (1050x750 @ 1.5) @ 44 ms
 [bench] first frame presented @ 50 ms
