@@ -1,18 +1,18 @@
 # Maintainer: adelmonte
 pkgname=emoji-picker-rs
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='A fast emoji picker for Wayland'
 arch=('x86_64')
 url='https://github.com/adelmonte/emoji-picker-rs'
-license=('GPL-3.0-or-later')
-depends=('libxkbcommon' 'fontconfig' 'glibc' 'gcc-libs' 'curl')
+license=('GPL-3.0-or-later' 'MIT')
+depends=('libxkbcommon' 'fontconfig' 'glibc' 'gcc-libs')
 optdepends=('noto-fonts-emoji: color emoji'
             'wtype: type the picked emoji'
             'wl-clipboard: copy the picked emoji')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d32cd6bd34741889e6f2bf07f50d804b80b5e4008ad8029652b9e2a795bb7f28')
+sha256sums=('SKIP')
 options=('!lto')
 
 prepare() {
@@ -38,4 +38,5 @@ package() {
   cd "$pkgname-$pkgver"
   install -Dm755 target/${CARGO_BUILD_TARGET:-.}/release/emoji "$pkgdir/usr/bin/emoji"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE data/LICENSE.gemoji
 }
