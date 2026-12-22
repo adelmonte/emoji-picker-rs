@@ -20,7 +20,7 @@ cd packaging && makepkg -si
 From source:
 
 ```bash
-sudo pacman -S rust libxkbcommon fontconfig noto-fonts-emoji curl wtype wl-clipboard
+sudo pacman -S rust libxkbcommon fontconfig noto-fonts-emoji wtype wl-clipboard
 cargo build --release
 ```
 
@@ -34,7 +34,6 @@ Runtime requirements:
 - A color emoji font, e.g. Noto Color Emoji
 - `fc-match` (fontconfig), used to find your default sans-serif and emoji fonts
 - `wtype` to type the emoji and/or `wl-copy` to copy it
-- `curl`, once, to download the emoji list
 
 ## Usage
 
@@ -76,9 +75,8 @@ window-rule {
 
 ## How It Works
 
-Downloads emoji data from GitHub's gemoji database on first run and caches it at
-`~/.cache/emojis.json`. Searches match each emoji's description, aliases and
-tags.
+The emoji list is GitHub's [gemoji](https://github.com/github/gemoji) database, built
+in (`data/emoji.json`, MIT). Searches match each emoji's description, aliases and tags.
 
 When an emoji is picked the window is destroyed, and after focus has returned to
 the previous window the emoji is typed with `wtype` and copied to the clipboard

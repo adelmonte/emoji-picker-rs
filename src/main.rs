@@ -1,5 +1,4 @@
 use std::io::Write;
-use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
@@ -9,7 +8,8 @@ use gui_toolkit::{
 };
 use serde::Deserialize;
 
-const EMOJI_URL: &str = "https://raw.githubusercontent.com/github/gemoji/master/db/emoji.json";
+/// GitHub's gemoji database, v4.1.0.
+const EMOJI_JSON: &str = include_str!("../data/emoji.json");
 
 // Layout, in logical pixels.
 const DEFAULT_W: u32 = 700;
@@ -55,29 +55,8 @@ struct Emoji {
     keywords: String,
 }
 
-fn cache_file() -> PathBuf {
-    let home = std::env::var("HOME").unwrap_or_default();
-    PathBuf::from(home).join(".cache/emojis.json")
-}
-
-fn ensure_cache(path: &PathBuf) {
-    if path.exists() {
-        return;
-    }
-    if let Some(dir) = path.parent() {
-        let _ = std::fs::create_dir_all(dir);
-    }
-    eprintln!("Downloading emoji data...");
-    let _ = Command::new("curl")
-        .args(["-L", "-o", &path.to_string_lossy(), EMOJI_URL])
-        .status();
-}
-
 fn load_emojis() -> Vec<Emoji> {
-    let path = cache_file();
-    ensure_cache(&path);
-    let data = std::fs::read_to_string(&path).unwrap_or_default();
-    let items: Vec<RawEmoji> = serde_json::from_str(&data).unwrap_or_default();
+    let items: Vec<RawEmoji> = serde_json::from_str(EMOJI_JSON).unwrap_or_default();
     let mut out = Vec::with_capacity(items.len());
     for item in items {
         let Some(glyph) = item.emoji else { continue };
@@ -518,5 +497,15 @@ fn main() {
 
     if let Some(emoji) = picked {
         emit_emoji(&emoji);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn list_loads() {
+        let emojis = super::load_emojis();
+        assert!(emojis.len() > 1800, "{}", emojis.len());
+        assert!(emojis.iter().any(|e| e.keywords.contains("grinning")));
     }
 }
