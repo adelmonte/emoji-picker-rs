@@ -12,7 +12,7 @@ optdepends=('noto-fonts-emoji: color emoji'
             'wl-clipboard: copy the picked emoji')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('453307d1a49b3eee4b553681cb1b2ebbc61570f90109c94c1ade8e5524663a8f')
+sha256sums=('a7beebcaf0a5ef4b916ccc3c9e1929a5caf782514b63c611236977da241bcc36')
 options=('!lto')
 
 prepare() {
