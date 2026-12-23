@@ -270,10 +270,11 @@ dependencies = [
 
 [[package]]
 name = "gui-toolkit"
-version = "0.1.0"
-source = "git+https://github.com/adelmonte/gui-toolkit?tag=v0.1.0#01baaf12af85ae8e09af91759812b43710cdacb7"
+version = "0.1.4"
+source = "git+https://github.com/adelmonte/gui-toolkit?tag=v0.1.4#8fff2531484cb3494b1bcb70f3aa201171d64332"
 dependencies = [
  "cosmic-text",
+ "libc",
  "resvg",
  "serde",
  "smithay-client-toolkit",
