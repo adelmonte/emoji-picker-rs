@@ -6,7 +6,7 @@ pkgdesc='A fast emoji picker for Wayland'
 arch=('x86_64')
 url='https://github.com/adelmonte/emoji-picker-rs'
 license=('GPL-3.0-or-later' 'MIT')
-depends=('libxkbcommon' 'fontconfig' 'glibc' 'gcc-libs')
+depends=('libxkbcommon' 'fontconfig' 'glibc' 'libgcc')
 optdepends=('noto-fonts-emoji: color emoji'
             'wtype: type the picked emoji'
             'wl-clipboard: copy the picked emoji')
